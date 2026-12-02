@@ -5,6 +5,19 @@ function sortear(){
     let sorteados = [];
     let numero;
 
+    if(isNaN(quantidade) || isNaN(de) || isNaN(ate)){
+        alert('Preencha todos os campos');
+        return;
+    }
+    if(de >= ate){
+        alert('Campo "De número" deve ser menor do que o campo "até número"');
+        return;
+    }
+    if(quantidade > (ate - de + 1)){
+        alert('A quantidade de números possíveis é menor do que a escolhida');
+        return;
+    }
+    
     for(let i = 0; i < quantidade; i++){
         numero = gerarNumeroAleatorio(de, ate);
         while(sorteados.includes(numero)){
@@ -17,6 +30,7 @@ function sortear(){
     let resultado = document.getElementById('resultado');
     resultado.innerHTML = `<label class="texto__paragrafo" >Números sorteados: ${sorteados} </label>` ;
     aleterarStatusDoBotao();
+    
 }
 
 function gerarNumeroAleatorio(min, max){
@@ -35,9 +49,9 @@ function aleterarStatusDoBotao(){
 }
 
 function limparCampo(){
-    quantidade.value = '';
-    de.value = '';
-    ate.value = '';
+    document.getElementById('quantidade').value = '';
+    document.getElementById('de').value = '';
+    document.getElementById('ate').value = '';
 }
 
 function reiniciar(){
